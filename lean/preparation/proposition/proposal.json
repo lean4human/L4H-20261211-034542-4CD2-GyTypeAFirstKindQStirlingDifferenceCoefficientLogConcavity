@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $q$ and $T$ are indeterminates, and $c_q(m,r)$ denotes the unsigned type A q-Stirling number of the first kind. For $m,r\\ge 0$ use the normalization\n\n$$\n[m]_q=\\sum_{d=0}^{m-1}q^d,\\qquad\nc_q(m,r)=[T^r]\\prod_{i=0}^{m-1}\\bigl(T+[i]_q\\bigr).\n$$\n\nTake $[0]_q=0$ and the empty product to be $1$.",
+      "id": "first-kind-q-stirling",
+      "lean_fragment": "let stirling : ℕ → ℕ → Polynomial ℤ := fun m r =>\n    (Finset.prod (Finset.range m) fun i =>\n      (Polynomial.X : Polynomial (Polynomial ℤ)) +\n        Polynomial.C (Finset.sum (Finset.range i) fun d => (Polynomial.X : Polynomial ℤ) ^ d)).coeff r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $1\\le j\\le p\\le n$, form the first-kind type A q-Stirling triple-product difference",
+      "id": "ordered-triples",
+      "lean_fragment": "∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_1^{n,p,j}(q)=c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n -c_q(p,j)c_q(n,p)c_q(n+1,j+1).",
+      "id": "first-kind-difference",
+      "lean_fragment": "let difference : Polynomial ℤ :=\n      stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j -\n        stirling p j * stirling n p * stirling (n + 1) (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $a_k=[q^k]S_1^{n,p,j}(q)$, prove or disprove that its coefficients are log-concave for every such triple.\n\n$$\na_k^2\\ge a_{k-1}a_{k+1}\\qquad(1\\le k<\\deg S_1^{n,p,j}).\n$$",
+      "id": "adjacent-coefficient-inequality",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k < difference.natDegree →\n      difference.coeff k ^ 2 ≥ difference.coeff (k - 1) * difference.coeff (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are indexed by all consecutive powers of $q$, including powers with coefficient zero. The zero polynomial and constant polynomials have no interior indices.",
+      "id": "coefficient-boundaries",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k < difference.natDegree →\n      difference.coeff k ^ 2 ≥ difference.coeff (k - 1) * difference.coeff (k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a77f18390b89c57c21fed6c662a623f0a1a8b1a4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement extracts the unsigned first-kind polynomials from a generating product and compares the square of each interior coefficient with the product of its two immediate neighbors.",
+      "credit": "René Gy proposed this conjecture in the paragraph following Conjecture 5.2 and reported checking it numerically through row twenty.",
+      "motivation": "The conjecture asks whether the coefficients of each first-kind type A q-Stirling triple-product difference satisfy the same adjacent inequality for all admissible triples.",
+      "statement": "For integers $1\\le j\\le p\\le n$, form the first-kind type A q-Stirling triple-product difference\n\n$$\nS_1^{n,p,j}(q)=c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n -c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$\n\nWriting $a_k=[q^k]S_1^{n,p,j}(q)$, prove or disprove that its coefficients are log-concave for every such triple.\n\n$$\na_k^2\\ge a_{k-1}a_{k+1}\\qquad(1\\le k<\\deg S_1^{n,p,j}).\n$$",
+      "title": "Gy’s coefficient log-concavity conjecture for first-kind type A q-Stirling triple-product differences"
+    },
+    "zh": {
+      "contribution": "形式化用生成乘积提取无符号第一类 q-斯特林多项式，再比较积差中每个内部系数的平方与左右相邻系数的乘积。",
+      "credit": "René Gy 在猜想 5.2 后一段提出这一猜想，并报告已对前二十行作数值验证。",
+      "motivation": "这个猜想问的是，对所有满足次序条件的正整数三元组，A 型第一类 q-斯特林数三重积差的系数是否都满足相邻项对数凹不等式。",
+      "statement": "对整数 $1\\le j\\le p\\le n$，定义由 A 型第一类 q-斯特林数组成的三重积差\n\n$$\nS_1^{n,p,j}(q)=c_q(p+1,j+1)c_q(n+1,p+1)c_q(n,j)\n -c_q(p,j)c_q(n,p)c_q(n+1,j+1).\n$$\n\n记 $a_k=[q^k]S_1^{n,p,j}(q)$。证明或否证对每组这样的整数，系数列都满足对数凹性。\n\n$$\na_k^2\\ge a_{k-1}a_{k+1}\\qquad(1\\le k<\\deg S_1^{n,p,j}).\n$$",
+      "title": "Gy 关于 A 型第一类 q-斯特林数三重积差的系数对数凹性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034542-4CD2-GyTypeAFirstKindQStirlingDifferenceCoefficientLogConcavity",
+  "review_scope": {
+    "boundary_cases": "The constant and zero polynomials have no interior indices. Consecutive indices retain any zero coefficient, and all comparisons from the degree onward hold under zero padding. Equality of adjacent parameters makes the difference zero.",
+    "correspondence": {
+      "conclusion": "The square of every interior coefficient is at least the product of the adjacent coefficients. Section 1 defines this adjacent condition, which is applied to the first-kind difference on page 15.",
+      "correspondence": "The outer polynomial variable is the generating variable, and the inner polynomial variable is q. The coefficient and difference constructions preserve the indices, the subtraction order, and the weak inequality.",
+      "definitions": "Section 3 on pages 5 and 6 defines the elementary symmetric sums and their generating product. With the q-integers on page 15 and an initial zero entry, selecting the outer coefficient gives the source’s first-kind polynomial.",
+      "hypotheses": "The order from Conjecture 5.2 applies to the following paragraph. The smallest index is positive, and the two successive weak inequalities ensure that all three integers are naturally represented.",
+      "reviewer": "site-review-eKxvbjUSvN8ozREanRpp0Cfc6xNjNNDtsO5izKX-sNc",
+      "scope": "The first-kind type A clause is a universal statement in its own right. Gy also states a second-kind clause, a coefficient nonnegativity conjecture, and a broader real-polynomial input question at distinct source coordinates.",
+      "source_statement": "Section 5 on printed page 15 explicitly conjectures coefficient log-concavity for both displayed polynomials at every admissible triple. This target is the first-kind clause of that sentence."
+    },
+    "dependencies": "The target uses Mathlib finite sums and products, nested polynomial coefficients, natural degree and ordinary integer arithmetic. The source’s finite check contributes context, while the formal proposition quantifies over all admissible indices.",
+    "domains": "The parameter indices and the coefficient index are natural numbers, with the published order and positivity guards. Integer polynomial coefficients retain subtraction and embed with their order into the real numbers used in the definition on page 1.",
+    "nonvacuity": "For n equal to four, p equal to three, and j equal to two, the generating product gives coefficients zero, three, eleven, ten, five, and one in increasing degree order. There are four interior indices.",
+    "preparer": "site-publication-a77f18390b89c57c21fed6c662a623f0a1a8b1a4",
+    "reviewer": "site-review-eKxvbjUSvN8ozREanRpp0Cfc6xNjNNDtsO5izKX-sNc",
+    "source_sha256": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7",
+    "target_digest": "c344c2314218701805ec81b36c3fae5b7884fee606787835dbb659f575a46a9c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed page 15, the first-kind clause of the coefficient log-concavity conjecture in the paragraph following Conjecture 5.2.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the conjecture and reported a numerical verification through row twenty.",
+    "revision": "a77f18390b89c57c21fed6c662a623f0a1a8b1a4",
+    "sha256": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7"
+  },
+  "source_digest": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7",
+  "sources": {
+    "README.md": {
+      "sha256": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let stirling : ℕ → ℕ → Polynomial ℤ := fun m r =>\n    (Finset.prod (Finset.range m) fun i =>\n      (Polynomial.X : Polynomial (Polynomial ℤ)) +\n        Polynomial.C (Finset.sum (Finset.range i) fun d => (Polynomial.X : Polynomial ℤ) ^ d)).coeff r\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    let difference : Polynomial ℤ :=\n      stirling (p + 1) (j + 1) * stirling (n + 1) (p + 1) * stirling n j -\n        stirling p j * stirling n p * stirling (n + 1) (j + 1)\n    ∀ k : ℕ, 1 ≤ k → k < difference.natDegree →\n      difference.coeff k ^ 2 ≥ difference.coeff (k - 1) * difference.coeff (k + 1)\n",
+    "state": "preparing",
+    "target_digest": "c344c2314218701805ec81b36c3fae5b7884fee606787835dbb659f575a46a9c"
+  },
+  "target_id": "proposition"
+}
