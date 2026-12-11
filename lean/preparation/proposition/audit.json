@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty sum gives the zero q-integer, the empty product is one, and a coefficient above the outer degree is zero. These conventions extend the generating product to all natural inputs.",
+      "clause": "first-kind-q-stirling",
+      "conclusion": "The outer product expands to elementary symmetric coefficients. Adjoining the zero q-integer supplies the initial generating factor and leaves the elementary symmetric values in the source range unchanged.",
+      "definitions": "The inner polynomial is the q-integer. The outer factor adds that polynomial as a constant to the generating indeterminate, and its coefficient at the selected degree is the unsigned first-kind polynomial.",
+      "dependencies": "Finite ranges, polynomial constants, powers and coefficient extraction suffice to express the product identity using the elementary symmetric expansion.",
+      "hypotheses": "In the source formula the first-kind elementary degree is the row minus the column. The six instances always have positive rows and columns with the column at most the row.",
+      "nonvacuity": "The factor indexed by one contributes the constant q-integer one. The factor indexed by two contributes one plus q, so the generating product captures genuinely q-dependent coefficients.",
+      "quantifiers": "The definition takes two natural-number arguments, with the sum and product running over exactly the indices specified by their finite ranges.",
+      "scope_and_credit": "Gy specifies this particular sequence on page 15 and cites Sagan for the symmetric identification. Gy formulates the adjacent-coefficient conjecture for the resulting triple-product differences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guards allow equality in either adjacent comparison. Each equality makes the two products agree by the unit diagonal of the first-kind array.",
+      "clause": "ordered-triples",
+      "conclusion": "The adjacent-coefficient property is required for every admissible triple over the unbounded range of the first parameter.",
+      "definitions": "The order is the usual integer or natural-number order on the nonnegative range. The quantifier ranges over the row and two subordinate indices used in the two products.",
+      "dependencies": "The correspondence of the parameter domains uses the natural numbers as representatives of nonnegative integers and only their ordinary order.",
+      "hypotheses": "A positive smallest index and the two weak inequalities imply that all three entries are positive. Every ordered positive integer triple therefore occurs in the Lean quantification.",
+      "nonvacuity": "The triple with entries four, three and two in the order of the Lean binders satisfies all three bounds strictly.",
+      "quantifiers": "For every choice of the three natural numbers, Lean assumes exactly the three ordered bounds from the integers specified in Conjecture 5.2.",
+      "scope_and_credit": "The parameter guard is inherited from Gy’s Conjecture 5.2 by the paragraph that uses the two polynomials defined there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the middle index equals either endpoint of the ordered triple, diagonal coefficients are one and the surviving factors agree, giving zero.",
+      "clause": "first-kind-difference",
+      "conclusion": "The first-kind product on the first line is the minuend and the product on the second line is the subtrahend, in the order displayed in Conjecture 5.2.",
+      "definitions": "The positive product uses the incremented middle and bottom indices, the incremented largest and middle indices, and the unshifted largest and bottom indices. The other product uses the complementary shifts.",
+      "dependencies": "Multiplication and subtraction in the integer polynomial ring preserve the signed difference and its coefficients.",
+      "hypotheses": "Each factor uses the same fixed type A first-kind generating product over integer polynomials. The order guard ensures that the six row and column pairs are in range.",
+      "nonvacuity": "At the triple four, three and two the difference has degree five, so the expression leads to four adjacent coefficient comparisons.",
+      "quantifiers": "For every ordered triple the definition takes the indicated row and column for each of the six first-kind factors.",
+      "scope_and_credit": "The polynomial is Gy’s first-kind type A expression from Conjecture 5.2. Its following paragraph asks the adjacent-coefficient question about this very polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive degree polynomial, zero padding makes the comparison at the degree true and all higher comparisons trivial. Constants and zero have no interior indices.",
+      "clause": "adjacent-coefficient-inequality",
+      "conclusion": "The target squares the center coefficient and places it on the greater-or-equal side of the product of the two neighbors, exactly as on page 1.",
+      "definitions": "The current and neighboring values are the integer coefficients at consecutive powers of q in the same triple-product difference.",
+      "dependencies": "Integer squares, products and weak inequalities agree with their images under the order-preserving inclusion of the integers into the reals.",
+      "hypotheses": "The positive lower guard makes natural subtraction by one the ordinary predecessor. The upper guard makes the successor at most the degree.",
+      "nonvacuity": "The difference of degree five at the triple four, three and two requires comparisons at indices one through four, including a comparison involving its zero constant coefficient.",
+      "quantifiers": "After fixing an admissible triple the quantified coefficient index runs over all positive natural indices strictly below the degree.",
+      "scope_and_credit": "The adjacent comparison is Gy’s page 1 definition and is the assertion explicitly proposed for the first-kind polynomial in the page 15 paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the degree the right neighbor is zero, and beyond the degree the center and right neighbor are zero. Thus the zero-padded comparisons outside the interior always hold.",
+      "clause": "coefficient-boundaries",
+      "conclusion": "The finite interior comparison has the same content as Gy’s page 1 condition on the full sequence of coefficients extended by zeros.",
+      "definitions": "Polynomial coefficient extraction preserves consecutive positions, while natural degree is determined by the last nonzero coefficient and is zero for the zero polynomial.",
+      "dependencies": "Integer coefficients support the nonnegative squares used in the endpoint comparison, and the polynomial degree bounds the coefficient support.",
+      "hypotheses": "The same lower bound and strict degree bound apply to every coefficient index, independent of the signs or zeros of the coefficients.",
+      "nonvacuity": "The example at four, three and two has zero constant coefficient, which still appears in the comparison at index one.",
+      "quantifiers": "The index runs through every natural power meeting the interior guard, including one whose coefficient or neighbors happen to be zero.",
+      "scope_and_credit": "The frozen manuscript states the endpoint conventions for Gy’s first-kind clause and retains the consecutive indexing of the source definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d9760cecfb835dbc5a8a3b285adb7952b8828e117c9a92612f5a4c5cdaf3504",
+  "repository": "lean4human/L4H-20261211-034542-4CD2-GyTypeAFirstKindQStirlingDifferenceCoefficientLogConcavity",
+  "reviewer_operation": "site-review-eKxvbjUSvN8ozREanRpp0Cfc6xNjNNDtsO5izKX-sNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Gy defines adjacent log-concavity on page 1 and the elementary symmetric generating product on pages 5 and 6. Page 15 identifies the fixed type A first-kind polynomials, displays the first-kind difference with its integer triple domain, and explicitly conjectures coefficient log-concavity for that difference in the paragraph following Conjecture 5.2. The frozen readme and target preserve the two polynomial indeterminates, all six row and column pairs, the subtraction order, the triple bounds and the adjacent inequality. Consecutive zero coefficients and the boundary cases are included by coefficient extraction and the degree guard. The second-kind clause, the coefficient nonnegativity conjecture, and the general-input question have their own source statements. The reported computation through row twenty is background to the unrestricted conjecture.",
+  "source_digest": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7",
+  "target_id": "proposition"
+}
