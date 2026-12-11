@@ -24,6 +24,30 @@
           "value": "猜想要求 A 型第一类 q-斯特林数三重积差的相邻系数对所有允许的参数满足同一对数凹不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant and zero polynomials have no interior indices. Consecutive indices retain any zero coefficient, and all comparisons from the degree onward hold under zero padding. Equality of adjacent parameters makes the difference zero.",
+        "correspondence": {
+          "conclusion": "The square of every interior coefficient is at least the product of the adjacent coefficients. Section 1 defines this adjacent condition, which is applied to the first-kind difference on page 15.",
+          "correspondence": "The outer polynomial variable is the generating variable, and the inner polynomial variable is q. The coefficient and difference constructions preserve the indices, the subtraction order, and the weak inequality.",
+          "definitions": "Section 3 on pages 5 and 6 defines the elementary symmetric sums and their generating product. With the q-integers on page 15 and an initial zero entry, selecting the outer coefficient gives the source’s first-kind polynomial.",
+          "hypotheses": "The order from Conjecture 5.2 applies to the following paragraph. The smallest index is positive, and the two successive weak inequalities ensure that all three integers are naturally represented.",
+          "reviewer": "site-review-eKxvbjUSvN8ozREanRpp0Cfc6xNjNNDtsO5izKX-sNc",
+          "scope": "The first-kind type A clause is a universal statement in its own right. Gy also states a second-kind clause, a coefficient nonnegativity conjecture, and a broader real-polynomial input question at distinct source coordinates.",
+          "source_statement": "Section 5 on printed page 15 explicitly conjectures coefficient log-concavity for both displayed polynomials at every admissible triple. This target is the first-kind clause of that sentence."
+        },
+        "dependencies": "The target uses Mathlib finite sums and products, nested polynomial coefficients, natural degree and ordinary integer arithmetic. The source’s finite check contributes context, while the formal proposition quantifies over all admissible indices.",
+        "domains": "The parameter indices and the coefficient index are natural numbers, with the published order and positivity guards. Integer polynomial coefficients retain subtraction and embed with their order into the real numbers used in the definition on page 1.",
+        "evidence": {
+          "audit_sha256": "a20e3d98d6eb0aaf62bdb6a633a86828f73318376fa55e7a1bfeb34f03f0f13d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d9760cecfb835dbc5a8a3b285adb7952b8828e117c9a92612f5a4c5cdaf3504"
+        },
+        "nonvacuity": "For n equal to four, p equal to three, and j equal to two, the generating product gives coefficients zero, three, eleven, ten, five, and one in increasing degree order. There are four interior indices.",
+        "preparer": "site-publication-a77f18390b89c57c21fed6c662a623f0a1a8b1a4",
+        "reviewer": "site-review-eKxvbjUSvN8ozREanRpp0Cfc6xNjNNDtsO5izKX-sNc",
+        "source_sha256": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7",
+        "target_digest": "c344c2314218701805ec81b36c3fae5b7884fee606787835dbb659f575a46a9c"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "a77f18390b89c57c21fed6c662a623f0a1a8b1a4",
         "sha256": "27bb930381a3adde1f6abc72e03fb5df66c3a4e93af5db014ebfbf2c637ba4d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c344c2314218701805ec81b36c3fae5b7884fee606787835dbb659f575a46a9c"
     }
   }
